@@ -372,8 +372,11 @@ body.xmas.ready #hero .tag.xm-only{opacity:1;transform:none}
 
 /* after-dark block: solid night */
 .night{position:relative;z-index:10;background:#0E0A2E;color:#F3EEFF;padding:14vh 4vw}
-#riccione .rc-head{max-width:40em;margin-bottom:5vh}
-.rc-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:3vw}
+#riccione .rc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 6vw;margin-bottom:6vh}
+#riccione .rc-head>div:first-child{max-width:40em}
+#riccione .rc-head .actions{margin-top:0}
+.rc-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:3vw}
+@media (min-width:861px){.rc-card img{aspect-ratio:16/10}}
 .rc-card a{display:grid;gap:14px;text-decoration:none;color:inherit}
 .rc-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .rc-card a:hover img,.rc-card a:focus-visible img{transform:scale(1.02)}
@@ -382,17 +385,20 @@ body.xmas.ready #hero .tag.xm-only{opacity:1;transform:none}
 .rc-card h3{font-family:Anybody;font-weight:800;font-variation-settings:"wdth" 105;font-size:clamp(22px,2vw,28px);line-height:1.1}
 .rc-card p{font-size:16px}
 .rc-card .more{font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px}
-.rc-out{margin-top:5vh}
 @media (prefers-reduced-motion:reduce){.rc-card img{transition:none}}
-#faq .faq-wrap{max-width:820px}
+#faq{background:#10264A}
+#faq .faq-side p{margin-bottom:8px}
+#faq .faq-list>h3:first-child{margin-top:0}
+@media (min-width:861px){#faq .faq-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6vw;align-items:start}#faq .faq-side{position:sticky;top:calc(var(--avv,0px) + 110px)}#faq .faq-side h2{font-size:clamp(36px,4vw,64px)}}
+@media (max-width:860px){#faq .faq-side{margin-bottom:5vh}}
 #faq h3{font-family:"Instrument Sans";font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFD23F;margin:5vh 0 1.2vh}
-#faq details{border-bottom:1px solid rgba(243,238,255,.14)}
+#faq details{border-bottom:1px solid rgba(243,238,255,.18)}
 #faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-size:clamp(17px,1.5vw,20px);font-weight:500;color:#F3EEFF}
 #faq summary::-webkit-details-marker{display:none}
 #faq summary::after{content:"+";font-size:26px;line-height:1;color:#FFD23F;transition:transform .3s}
 #faq details[open] summary::after{transform:rotate(45deg)}
 #faq summary:focus-visible{outline:2px solid #FFD23F;outline-offset:4px}
-#faq details p{padding:0 0 18px;font-size:16px;max-width:40em}
+#faq details p{padding:0 0 18px;font-size:16px;max-width:48em}
 #faq details p a{color:#FFD23F;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#faq summary::after{transition:none}}
 .night h2{font-family:Anybody;font-weight:800;font-variation-settings:"wdth" 100;font-size:clamp(36px,5vw,72px);line-height:.95;margin-bottom:18px}
@@ -789,8 +795,11 @@ body.menu-on #crab{opacity:0;pointer-events:none}
 
 <section class="night" id="riccione" aria-labelledby="riccione-h">
   <div class="rc-head">
-    <h2 id="riccione-h">Riccione, oltre il Samsara.</h2>
-    <p>Storie, consigli e novità dalla città. Per tutto il resto, eventi, mostre e cosa visitare, c'è il sito turistico ufficiale.</p>
+    <div>
+      <h2 id="riccione-h">Riccione, oltre il Samsara.</h2>
+      <p>Storie, consigli e novità dalla città. Per tutto il resto, eventi, mostre e cosa visitare, c'è il sito turistico ufficiale.</p>
+    </div>
+    <div class="actions rc-out"><a class="btn" style="color:#fff" href="https://riccione.it" target="_blank" rel="noopener">Scopri Riccione su Riccione Welcome</a></div>
   </div>
   <ul class="rc-cards">
     <li class="rc-card"><a href="/riccione/spot-capodanno-granchio/">
@@ -808,12 +817,16 @@ body.menu-on #crab{opacity:0;pointer-events:none}
       <span class="more">Leggi l'articolo</span>
     </a></li>
   </ul>
-  <div class="actions rc-out"><a class="btn" style="color:#fff" href="https://riccione.it" target="_blank" rel="noopener">Scopri Riccione su Riccione Welcome</a></div>
 </section>
 
 <section class="night" id="faq" aria-labelledby="faq-h">
   <div class="faq-wrap">
-    <h2 id="faq-h">Domande frequenti.</h2>
+    <div class="faq-side">
+      <h2 id="faq-h">Domande frequenti.</h2>
+      <p>Le risposte alle domande che ci fate più spesso. Non trovi la tua? Scrivici, ti rispondiamo noi.</p>
+      <div class="actions"><a class="btn" style="color:#fff" href="https://wa.me/393486128016">Scrivici su WhatsApp</a></div>
+    </div>
+    <div class="faq-list">
     <h3>Arrivare</h3>
     <details><summary>C&#x27;è un parcheggio?</summary><p>Sì, davanti al locale c&#x27;è un parcheggio molto grande, a pagamento.</p></details>
     <details><summary>Posso arrivare in bici?</summary><p>Sì. Non ci sono rastrelliere, ma lo spazio per lasciare la bici è tanto.</p></details>
@@ -841,6 +854,7 @@ body.menu-on #crab{opacity:0;pointer-events:none}
     <details><summary>Organizzate eventi privati?</summary><p>Sì: compleanni, aziende, feste. Scrivi all&#x27;ufficio con il modulo qui sul sito e ti mandiamo un&#x27;offerta dedicata. <a href="#privati">Richiedi un&#x27;offerta</a></p></details>
     <details><summary>In che lingue parla lo staff?</summary><p>Italiano e inglese.</p></details>
     <details><summary>Al Winter Beach Party si entra anche senza pacchetto?</summary><p>Sì, il pacchetto Event Destination non è obbligatorio.</p></details>
+    </div>
   </div>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C'è un parcheggio?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, davanti al locale c'è un parcheggio molto grande, a pagamento."}}, {"@type": "Question", "name": "Posso arrivare in bici?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Non ci sono rastrelliere, ma lo spazio per lasciare la bici è tanto."}}, {"@type": "Question", "name": "Quanto costano ombrellone e lettini?", "acceptedAnswer": {"@type": "Answer", "text": "Prezzi e offerte speciali sono tutti su Spiagge.it, dove puoi anche prenotare."}}, {"@type": "Question", "name": "Posso venire senza prenotare?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, ma nel weekend conviene arrivare presto: ombrelloni e lettini vanno sold out."}}, {"@type": "Question", "name": "Quali servizi ci sono?", "acceptedAnswer": {"@type": "Answer", "text": "Docce calde, cabine, wi-fi e teli. Puoi anche pranzare sotto l'ombrellone: ti serve il cameriere. Non abbiamo il deposito bagagli."}}, {"@type": "Question", "name": "I cani sono ammessi?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, i cani sono sempre i benvenuti. Per gli umani dipende."}}, {"@type": "Question", "name": "La spiaggia è accessibile?", "acceptedAnswer": {"@type": "Answer", "text": "Ci sono un bagno accessibile e postazioni sotto l'ombrellone. Non ci sono la passerella fino al mare e la sedia per il bagno."}}, {"@type": "Question", "name": "C'è qualcosa per i bambini?", "acceptedAnswer": {"@type": "Answer", "text": "No, non abbiamo giochi né animazione per bambini."}}, {"@type": "Question", "name": "Bisogna prenotare per pranzo?", "acceptedAnswer": {"@type": "Answer", "text": "Nel weekend conviene. La cucina è aperta fino alle 15."}}, {"@type": "Question", "name": "Si può mangiare all'ombrellone?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, assolutamente."}}, {"@type": "Question", "name": "Ci sono piatti vegetariani e vegani?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Piatti senza glutine invece no."}}, {"@type": "Question", "name": "Posso venire solo per l'aperitivo?", "acceptedAnswer": {"@type": "Answer", "text": "Certo: l'aperitivo al Samsara è un must, anche senza ombrellone."}}, {"@type": "Question", "name": "Quando ci sono i beach party?", "acceptedAnswer": {"@type": "Answer", "text": "Ad aprile, maggio, giugno e settembre nei weekend, nei festivi e nei prefestivi. A luglio e agosto tutti i giorni."}}, {"@type": "Question", "name": "Come si paga al beach party?", "acceptedAnswer": {"@type": "Answer", "text": "Con i token, che si comprano all'ingresso e si usano al bar."}}, {"@type": "Question", "name": "C'è un'età minima?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, 18 anni. Il giovedì la festa è aperta dai 16 anni."}}, {"@type": "Question", "name": "C'è un dress code?", "acceptedAnswer": {"@type": "Answer", "text": "No, ma chiediamo un abbigliamento decoroso."}}, {"@type": "Question", "name": "Come funzionano i tavoli?", "acceptedAnswer": {"@type": "Answer", "text": "In alcuni beach party c'è una spesa minima. Scrivici su WhatsApp per disponibilità e condizioni."}}, {"@type": "Question", "name": "Se piove?", "acceptedAnswer": {"@type": "Answer", "text": "Il beach party si fa lo stesso, nella parte coperta. Ombrellone e party non vengono rimborsati."}}, {"@type": "Question", "name": "Quali pagamenti accettate?", "acceptedAnswer": {"@type": "Answer", "text": "Carte e contanti. Satispay no."}}, {"@type": "Question", "name": "Organizzate eventi privati?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: compleanni, aziende, feste. Scrivi all'ufficio con il modulo qui sul sito e ti mandiamo un'offerta dedicata."}}, {"@type": "Question", "name": "In che lingue parla lo staff?", "acceptedAnswer": {"@type": "Answer", "text": "Italiano e inglese."}}, {"@type": "Question", "name": "Al Winter Beach Party si entra anche senza pacchetto?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, il pacchetto Event Destination non è obbligatorio."}}]}</script>
 </section>
