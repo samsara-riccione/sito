@@ -465,6 +465,7 @@ form .btn{justify-self:start;background:#F3EEFF;color:#0E0A2E;border-color:#F3EE
 .posters figcaption{font-size:14px;color:rgba(255,255,255,.65);margin-top:10px}
 .posters strong{display:block;color:#fff;font-size:16px}
 .posters .pk{display:inline-block;margin-top:6px;color:var(--y);font-weight:600}
+@media (min-width:861px){.posters figure{flex:1 1 0;min-width:clamp(230px,20vw,340px)}.posters figure:only-child{flex:0 0 min(100%,480px)}}
 @media (max-width:860px){.tour .stats{grid-template-columns:1fr 1fr}.artists{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 #partner{position:relative;z-index:10;background:#07051C;color:rgba(243,238,255,.6);padding:7vh 0 2vh;overflow:hidden;border-top:1px solid rgba(243,238,255,.08)}
@@ -1024,7 +1025,7 @@ body.menu-on #crab{opacity:0;pointer-events:none}
         img.alt = 'Locandina Samsara on Tour: ' + dove + ', ' + giorno;
         img.src = t.url + '?w=480&fm=webp&q=80';
         img.srcset = t.url + '?w=480&fm=webp&q=80 480w, ' + t.url + '?w=960&fm=webp&q=75 960w';
-        img.sizes = '(max-width:860px) 230px, 24vw';
+        img.sizes = '(max-width:860px) 230px, 34vw';
         img.width = 480; img.height = t.w && t.h ? Math.round(480 * t.h / t.w) : 640;
         const cap = document.createElement('figcaption');
         const st = document.createElement('strong'); st.textContent = giorno.charAt(0).toUpperCase() + giorno.slice(1);
