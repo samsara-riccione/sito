@@ -61,6 +61,7 @@ article a{color:#C2402F;text-underline-offset:3px}
 .vote{background:#10264A;color:#fff;border-radius:22px;padding:28px 26px;margin:2.4em 0}
 .vote h2{margin-top:0;color:#FFD23F}
 .vote p:last-child{margin-bottom:0}
+.vote .btn.ig{background:#FFD23F;border-color:#FFD23F;color:#10264A;margin-top:.4em}
 .vid figcaption,.ph figcaption{font-size:14px;color:#4A5A77;margin-top:8px;text-align:center}
 .end{font-family:Anybody;font-weight:800;font-variation-settings:"wdth" 110;font-size:22px;margin-top:1.6em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:2.4em 0 1em}
@@ -103,8 +104,9 @@ footer a:hover{text-decoration:underline}
     <p>Perché al Samsara l'estate ha un seguito: il 31 dicembre e il 1 gennaio.</p>
     <div class="vote">
       <h2>Come si chiama? Decidete voi</h2>
-      <p>Il nostro granchio non ha ancora un nome. Lo sceglieranno i follower del Samsara con un contest su Instagram.</p>
+      <p>Il nostro granchio non ha ancora un nome. Lo sceglieranno i follower del Samsara con un contest su Instagram, sul profilo <a href="https://www.instagram.com/samsarariccione" target="_blank" rel="noopener" style="color:#FFD23F">@samsarariccione</a>.</p>
       <p>Proponete il vostro, votate quello che vi piace di più: il nome che vince sarà il suo, sul sito e in spiaggia.</p>
+      <p><a class="btn ig" href="https://www.instagram.com/samsarariccione" target="_blank" rel="noopener">Partecipa al contest su Instagram</a></p>
     </div>
     <h2>Le Winter Beach Parties</h2>
     <p>Due giorni di musica, festa e divertimento sulla spiaggia di Riccione, dalla mattina fino a dopo il tramonto. Il mare d'inverno, con l'atmosfera dei beach party del Samsara.</p>
@@ -142,7 +144,8 @@ footer a:hover{text-decoration:underline}
   const ev = (n, p) => { try { if (typeof gtag === 'function') gtag('event', n, p || {}); } catch (e) {} };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a) return; const h = a.href;
-    if (h.includes('wa.me')) ev('contatto_whatsapp', {posizione: 'articolo_spot_capodanno'});
+    if (h.includes('instagram.com')) ev('click_instagram', {posizione: 'articolo_spot_capodanno'});
+    else if (h.includes('wa.me')) ev('contatto_whatsapp', {posizione: 'articolo_spot_capodanno'});
     else if (h.includes('eventdestination')) ev('click_prenotazione', {servizio: 'winter_beach_party', posizione: 'articolo_spot_capodanno'});
     else if (h.includes('spiagge.it')) ev('click_prenotazione', {servizio: 'ombrellone', posizione: 'articolo_spot_capodanno'});
     else if (h.startsWith('tel:')) ev('contatto_telefono', {posizione: 'articolo_spot_capodanno'});
