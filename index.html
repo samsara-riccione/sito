@@ -527,22 +527,19 @@ body.xmas #hero .tag strong.has-logo{background:none;animation:none;filter:none;
 @media (max-width:860px){body.xmas #hero .tag strong.has-logo{margin:2px 0 8px}.wbp-logo{height:min(26vh,66vw)}}
 .wbp-h2{line-height:0;margin:6px 0 18px}
 .wbp-h2 .wbp-logo{height:auto;width:min(100%,420px);margin:0}
-/* granchietto che passeggia */
-#crab{position:fixed;left:0;top:0;z-index:18;width:46px;height:34px;color:#FF6B57;cursor:pointer;opacity:0;transition:opacity .4s;will-change:transform;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 3px rgba(16,38,74,.25))}
+/* il granchio testimonial (senza nome, lo scelgono i follower) passeggia per il sito */
+#crab{position:fixed;left:0;top:0;z-index:18;width:64px;height:49px;cursor:pointer;opacity:0;transition:opacity .4s;will-change:transform;-webkit-tap-highlight-color:transparent}
 #crab.on{opacity:1}
-#crab svg{display:block;width:100%;height:100%;overflow:visible}
-#crab .lg{transform-box:fill-box;transform-origin:50% 0}
-#crab.walk .lg{animation:crab-leg .18s ease-in-out infinite alternate}
-#crab.walk .lg:nth-of-type(2n){animation-delay:-.09s}
-#crab .cl{transform-box:fill-box;transform-origin:50% 100%}
-#crab.snap .cl{animation:crab-snap .22s ease-in-out 4 alternate}
-#crab.walk .bd{animation:crab-bob .18s ease-in-out infinite alternate}
-@keyframes crab-leg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-@keyframes crab-snap{to{transform:rotate(-16deg) scale(1.08)}}
-@keyframes crab-bob{to{transform:translateY(-1.5px)}}
-body.xmas #crab{color:#D8B46A}
+#crab .bd{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));transform-origin:50% 60%}
+#crab.walk .bd{animation:crab-walk .16s ease-in-out infinite alternate}
+#crab.snap .bd{animation:crab-snap .2s ease-in-out 4 alternate}
+@keyframes crab-walk{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-2px)}}
+@keyframes crab-snap{to{transform:scale(1.12)}}
+#crab .bub{position:absolute;bottom:calc(100% + 8px);left:50%;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:40px;background:#fff;color:#10264A;font:600 14px/1 'Instrument Sans',sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateX(-50%) scale(.6);opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.6,1);pointer-events:none;text-decoration:none}
+#crab .bub img{width:28px;height:28px;border-radius:50%}
+#crab.talk .bub{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
 body.menu-on #crab{opacity:0;pointer-events:none}
-@media (max-width:700px){#crab{width:38px;height:28px}}
+@media (max-width:700px){#crab{width:54px;height:41px}}
 @media (prefers-reduced-motion:reduce){#crab{display:none}}
 </style>
 </head>
@@ -616,16 +613,7 @@ body.menu-on #crab{opacity:0;pointer-events:none}
   <iframe title="Prenotazione ristorante Samsara su TheFork" data-src="https://widget.thefork.com/a66e4546-c1fb-4edb-a87a-1cf0115cf339" allow="payment *" loading="lazy"></iframe>
   <p class="fd-alt">Problemi con la prenotazione? <a href="https://wa.me/393486128016?text=Ciao%20Samsara%2C%20vorrei%20prenotare%20un%20tavolo">Scrivici su WhatsApp</a></p>
 </dialog>
-<div id="crab" aria-hidden="true"><svg viewBox="0 0 46 34"><g fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-<path class="lg" d="M12 22 6 30" fill="none"/><path class="lg" d="M14 24 10 32" fill="none"/><path class="lg" d="M17 25 15 33" fill="none"/>
-<path class="lg" d="M34 22 40 30" fill="none"/><path class="lg" d="M32 24 36 32" fill="none"/><path class="lg" d="M29 25 31 33" fill="none"/>
-<g class="cl"><path d="M13 17 7 12" fill="none"/><path stroke="none" d="M2 8c0-4 4-6 7-5l-2 4 4 1c-1 3-4 5-7 4-1-1-2-2-2-4Z"/></g>
-<g class="cl"><path d="M33 17 39 12" fill="none"/><path stroke="none" d="M44 8c0-4-4-6-7-5l2 4-4 1c1 3 4 5 7 4 1-1 2-2 2-4Z"/></g>
-<g class="bd"><ellipse stroke="none" cx="23" cy="20" rx="12" ry="7.5"/>
-<path d="M19 13v-5M27 13v-5" fill="none" stroke-width="1.8"/>
-<circle cx="19" cy="7" r="2.6" fill="#fff" stroke="none"/><circle cx="27" cy="7" r="2.6" fill="#fff" stroke="none"/>
-<circle cx="19.4" cy="7.2" r="1.3" fill="#10264A" stroke="none"/><circle cx="27.4" cy="7.2" r="1.3" fill="#10264A" stroke="none"/></g>
-</g></svg></div>
+<div id="crab" aria-hidden="true"><img class="bd" src="img/granchio.webp" width="240" height="183" alt="" decoding="async"><a class="bub" href="/riccione/spot-capodanno-granchio/" tabindex="-1"><img src="img/granchio-felice.webp" width="56" height="56" alt="">Non ho ancora un nome. Me lo dai tu?</a></div>
 <a class="wa" href="https://wa.me/393486128016" aria-label="Scrivici su WhatsApp, +39 348 612 8016">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
   WhatsApp
@@ -1382,7 +1370,7 @@ body.menu-on #crab{opacity:0;pointer-events:none}
   });
 })();
 
-// granchietto: passeggia di lato in punti a caso, se lo tocchi scappa
+// il granchio testimonial: passeggia di lato in punti a caso; se lo tocchi chiede un nome (link all'articolo) e poi scappa
 (() => {
   const c = document.getElementById('crab');
   if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1395,7 +1383,7 @@ body.menu-on #crab{opacity:0;pointer-events:none}
   };
   const pick = () => {
     for (let i = 0; i < 12; i++) {
-      const px = R(10, innerWidth - 60), py = R(innerHeight * 0.3, innerHeight - 70);
+      const px = R(10, innerWidth - 74), py = R(innerHeight * 0.3, innerHeight - 70);
       if (free(px, py)) return [px, py];
     }
     return [innerWidth / 2, innerHeight * 0.6];
@@ -1428,11 +1416,22 @@ body.menu-on #crab{opacity:0;pointer-events:none}
     const [tx, ty] = pick();
     go(tx, ty, R(70, 120), pause);
   };
-  c.addEventListener('click', () => {
-    clearTimeout(tm);
+  let busy = false;
+  c.addEventListener('click', e => {
+    if (e.target.closest('.bub')) return;
+    if (busy) return; busy = true;
+    clearTimeout(tm); cancelAnimationFrame(raf); c.classList.remove('walk');
+    // la nuvoletta non deve uscire dallo schermo
+    const b = c.querySelector('.bub'); b.style.left = '50%';
+    c.classList.add('talk');
+    const cx = x + c.offsetWidth / 2, half = b.offsetWidth / 2;
+    if (cx - half < 8) b.style.left = `calc(50% + ${8 - (cx - half)}px)`; else if (cx + half > innerWidth - 8) b.style.left = `calc(50% - ${cx + half - innerWidth + 8}px)`;
+    setTimeout(() => { c.classList.remove('talk'); busy = false; flee(); }, 3200);
+  });
+  const flee = () => {
     const left = x < innerWidth / 2;
     go(left ? -80 : innerWidth + 30, y + R(-40, 40), 520, () => { y = R(innerHeight * 0.35, innerHeight - 80); x = left ? innerWidth + 30 : -80; put(); tm = setTimeout(wander, R(15000, 30000)); });
-  });
+  };
   addEventListener('resize', () => { x = Math.min(x, innerWidth - 50); y = Math.min(y, innerHeight - 60); put(); });
   put();
   setTimeout(() => { c.classList.add('on'); wander(); }, 4000);
